@@ -1,9 +1,7 @@
 # Data (user-specific, don't commit)
 data/jobhunt.db
 data/.chromadb/
-data/profiles/
 data/resumes/*.pdf
-data/resumes/*.html
 data/resumes/*.docx
 data/resumes/ashim-*
 data/interview-prep/
@@ -11,34 +9,6 @@ data/applications/
 data/jobs/
 data/reports/
 
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.egg-info/
-dist/
-build/
-*.egg
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# OS
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Generated files
-*.log
-setup_profile.py
-eval_jobs.py
-generate_resumes.py
-generate_cover_letters.py
-
 # Keep templates and source code
 !data/resumes/cv-template.html
-!data/resumes/cv-template.tex
 !data/profiles/profile.example.yml
