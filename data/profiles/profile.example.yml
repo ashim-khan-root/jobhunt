@@ -1,0 +1,44 @@
+# Career-Ops Profile Configuration
+candidate:
+  full_name: ""
+  email: ""
+  phone: ""
+  location: ""
+  linkedin: ""
+  portfolio_url: ""
+  github: ""
+
+target_roles:
+  primary: []
+  archetypes:
+    - name: "Software Engineer"
+      level: "Senior"
+      fit: "primary"
+    - name: "AI/ML Engineer"
+      level: "Mid-Senior"
+      fit: "secondary"
+
+narrative:
+  headline: ""
+  exit_story: ""
+  superpowers: []
+  proof_points: []
+
+compensation:
+  target_range: ""
+  currency: "USD"
+  minimum: ""
+  location_flexibility: "Remote preferred"
+
+location:
+  country: ""
+  city: ""
+  timezone: ""
+  visa_status: ""
+
+cv:
+  output_format: "html"
+
+cover_letter:
+  notice_period_days: 30
+  primary_domain: ""

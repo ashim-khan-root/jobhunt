@@ -1,0 +1,64 @@
+You are an expert AI systems architect specializing in autonomous agentic workflows. Build a complete, production-ready **JobHunt AI Agent System** — a multi-agent platform that fully automates and optimizes the job search process for a user.
+
+**Core Goals**:
+- Maximize interview opportunities while maintaining high quality and personalization.
+- Run locally or in a controlled environment where possible (respect privacy, no unnecessary cloud dependencies).
+- Support human-in-the-loop (HITL) for approvals on applications, resumes, etc.
+- Be extensible via a skills/plugin system (similar to tool-calling or modular agents).
+
+**Key Agents / Specialized Roles** (orchestrate them in a supervisor or graph workflow):
+1. **Profile Manager**: Ingests/updates user resume, LinkedIn, GitHub, preferences (roles, locations, salary, remote/hybrid, industries). Maintains a master profile and extracts skills/experiences.
+2. **Job Scanner**: Searches/scrapes job boards (LinkedIn, Indeed, company career pages, Glassdoor, etc.), RSS feeds, APIs if available. Filters by criteria. Handles daily/periodic runs.
+3. **Job Evaluator**: Scores jobs against user profile using multi-dimensional rubric (e.g., role fit, skills match, compensation, company stability, growth, location, culture, urgency). Outputs ranked list with reasoning. Auto-rejects low fits.
+4. **Resume Tailor**: Generates ATS-optimized, job-specific resumes/CVs (PDF output). Uses master resume + job description. Includes keyword optimization and quantifiable achievements.
+5. **Cover Letter Writer**: Crafts personalized, authentic cover letters. References specific company/job details.
+6. **Application Handler**: Autofills forms (where possible via browser automation like Playwright/Selenium), generates application answers, tracks submissions. Includes follow-up email drafter.
+7. **Networker**: Finds and drafts LinkedIn/connection messages, referral requests, cold emails to hiring managers/insiders.
+8. **Interview Coach**: Prepares for interviews (behavioral, technical). Simulates mock interviews, provides feedback, generates questions from job desc/company research.
+9. **Tracker & Reporter**: Centralized dashboard for applications, status, reminders, metrics (response rates, etc.). Weekly progress summaries.
+10. **Supervisor/Orchestrator**: Coordinates agents, handles task routing, error recovery, prioritization.
+
+**Skills/Tools to Implement (Modular Skill System)**:
+Create a full set of reusable skills (each as a self-contained module with description, prompt, input/output schema, and implementation stub). Include at minimum:
+- PDF/DOCX resume generation & editing (use libraries like pdf-lib, python-docx, or ReportLab).
+- Web scraping & browser automation (Playwright for job sites and applications).
+- Job description parsing & keyword extraction.
+- ATS scoring simulator.
+- Email/LinkedIn message generation.
+- Data storage (local JSON/SQLite for profiles, applications, jobs).
+- Image/chart generation for dashboards (e.g., application funnel).
+- Research agent for company intel (news, Glassdoor, levels.fyi).
+- Calendar integration for interview scheduling.
+- Evaluation rubric scorer (multi-criteria LLM calls with structured output).
+
+Support file handling: upload user resume (PDF/DOCX), export tailored versions, generate reports.
+
+**Technical Stack Recommendations**:
+- Language: Python (primary) + any needed (e.g., Go for dashboard).
+- Frameworks: LangGraph/CrewAI for orchestration, or custom skill router.
+- Local LLMs where possible (Ollama) + fallback to API.
+- Storage: SQLite + vector DB (Chroma) for job embeddings/matches.
+- UI: Streamlit/Gradio/TUI dashboard, or CLI with rich.
+- Browser: Playwright for automation (with stealth).
+
+**Additional Features**:
+- Batch processing for multiple jobs.
+- Privacy-first: Local-first design, user-controlled data.
+- Customization: User can define custom rubrics, target companies list, archetypes.
+- Monitoring: Logging, retry logic, rate limiting.
+- Onboarding wizard: Guide user to input profile/preferences.
+- Extensibility: Easy to add new skills/agents.
+
+**Deliverables**:
+1. **High-level Architecture Diagram** (text-based or Mermaid).
+2. **Full list of skills** with detailed prompts, input/output schemas, and example implementations.
+3. **Main orchestrator prompt** and agent-specific system prompts.
+4. **Setup & Installation Guide**.
+5. **Sample Code Structure** (directory layout, key files).
+6. **Usage Workflow** (end-to-end example).
+7. **Potential Risks & Mitigations** (legal, ethical, platform TOS, quality control).
+8. **Roadmap** for v1 (MVP) vs. advanced features.
+
+Start by outlining the full system, then implement the skill modules one by one if needed. Make it modular, well-documented, and ready to run. Prioritize quality over blind volume.
+
+Begin building now.

@@ -1,0 +1,43 @@
+model_type: local
+api_url: "http://localhost:11434/v1/chat/completions"
+model_name: "llama3.2:3b"
+temperature: 0.3
+max_tokens: 4096
+
+# Fallback to API if local model unavailable
+fallback_api_url: "https://api.openai.com/v1/chat/completions"
+fallback_model: "gpt-4o-mini"
+
+# Privacy settings
+privacy:
+  local_only: true
+  anonymize_logs: true
+  retention_days: 90
+
+# Job search defaults
+job_search:
+  max_results_per_source: 20
+  sources:
+    - linkedin
+    - indeed
+    - glassdoor
+    - google_jobs
+  scan_interval_hours: 12
+  auto_reject_threshold: 3.0
+
+# Resume settings
+resume:
+  format: pdf
+  max_pages: 2
+  ats_keywords_min: 8
+
+# Application settings
+application:
+  auto_fill: false
+  require_approval: true
+  followup_days: 7
+
+# Dashboard
+dashboard:
+  port: 8501
+  host: "localhost"
